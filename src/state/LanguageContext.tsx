@@ -7,7 +7,8 @@ type LanguageState = {
   t: (key: string, vars?: Record<string, string | number>) => string;
 };
 
-const DEFAULT_LANGUAGE: SupportedLanguage = 'en';
+const DEFAULT_LANGUAGE: SupportedLanguage = 'es';
+const FALLBACK_LANGUAGE: SupportedLanguage = 'en';
 const ALLOWED_LANGUAGES: SupportedLanguage[] = ['en', 'de', 'fr', 'es'];
 
 const LanguageContext = createContext<LanguageState | null>(null);
@@ -29,7 +30,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
       setLanguage,
       t: (key: string, vars?: Record<string, string | number>) => {
         const languageMatch = getTranslation(language, key);
-        const fallbackMatch = getTranslation(DEFAULT_LANGUAGE, key);
+        const fallbackMatch = getTranslation(FALLBACK_LANGUAGE, key);
         return interpolate(languageMatch || fallbackMatch || key, vars);
       },
     }),
